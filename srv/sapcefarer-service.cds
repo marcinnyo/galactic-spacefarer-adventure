@@ -13,6 +13,5 @@ service SapcefarerService @(path: '/galactic/sapcefarer', requires: 'authenticat
     ]) as projection on db.SAPcefarers {
         *,
         createdBy @readonly,
-        email @readonly
     }
 }
