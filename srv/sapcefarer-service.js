@@ -12,7 +12,7 @@ const apiInstance = new SibApiV3Sdk.TransactionalEmailsApi();
 
 class SpacefarerService extends cds.ApplicationService {
   init() {
-    const { SAPcefarers } = this.entities;
+    const { SAPcefarers, Spacefarers } = this.entities;
     this.before(['CREATE', 'UPDATE'], SAPcefarers, async (req) => {
       const { email } = req.data;
       const existing = await SELECT.one.from(SAPcefarers).where({ email });
@@ -20,8 +20,12 @@ class SpacefarerService extends cds.ApplicationService {
         req.error(400, 'This email is already in use by another Spacefarer.');
     });
 
-    this.before('CREATE', SAPcefarers, (req) => {
-      const { stardustCollection, wormholeNavigationSkill } = req.data;
+    this.before('CREATE', Spacefarers, async (req) => {
+      const { stardustCollection, wormholeNavigationSkill, email } = req.data;
+
+      const existing = await SELECT.one.from(SAPcefarers).where({ email });
+      if (existing)
+        req.error(400, 'This email is already in use by another Spacefarer.');
 
       if (stardustCollection !== undefined && stardustCollection < 0) {
         return req.error(
@@ -55,7 +59,7 @@ class SpacefarerService extends cds.ApplicationService {
       );
     });
 
-    this.after('CREATE', SAPcefarers, async (data) => {
+    this.after('CREATE', Spacefarers, async (data) => {
       const emailBody = `Subject: Welcome to the Stars, ${data.name}!\n\n
           Congratulations on starting your adventurous journey! Your Spacefarer ID is ${
             data.ID

@@ -1,25 +1,30 @@
 # Getting Started
 
-Welcome to your new project.
+run:
 
-It contains these folders and files, following our recommended project layout:
+npm install
+then
+cds serve
 
-File or Folder | Purpose
----------|----------
-`app/` | content for UI frontends goes here
-`db/` | your domain models and data go here
-`srv/` | your service models and code go here
-`package.json` | project metadata and configuration
-`readme.md` | this getting started guide
+for testing:
+cds test --unmute
 
+API endpoints
 
-## Next Steps
+(admin), this is where you can try out the creation - I disabled it on the frontend
+http://localhost:4004/galactic/sapcefarer/Spacefarers
+example data:
 
-- Open a new terminal and run `cds watch`
-- (in VS Code simply choose _**Terminal** > Run Task > cds watch_)
-- Start adding content, for example, a [db/schema.cds](db/schema.cds).
+{
+"stardustCollection": 500,
+"wormholeNavigationSkill": 9.33,
+"originPlanet": "Pluto",
+"spacesuitColor": "Black",
+"name": "Marcell Kecskemety",
+"email": "asdf@gmail.com"
+}
 
+(restricted endpoint)
+http://localhost:4004/galactic/sapcefarer/SAPcefarers
 
-## Learn More
-
-Learn more at https://cap.cloud.sap/docs/get-started/.
+App availability is on localhost:4004 ----> index.html
