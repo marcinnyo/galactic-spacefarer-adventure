@@ -1,7 +1,9 @@
 using { sap.galactic as db } from '../db/schema';
 service SapcefarerService @(path: '/galactic/sapcefarer', requires: 'authenticated-user') {
     @odata.draft.enabled
-    entity SAPcefarers @(restrict: [
+    entity SAPcefarers @(
+        Capabilities.InsertRestrictions: { Insertable: false },
+        restrict: [
         {
             grant: 'READ',
             where: (originPlanet = $user.originPlanet)

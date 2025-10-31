@@ -1,5 +1,4 @@
 using SapcefarerService as service from '../../srv/sapcefarer-service';
-annotate service.SAPcefarers with @odata.draft.enabled;
 annotate service.SAPcefarers with @(
     UI.FieldGroup #GeneratedGroup : {
         $Type : 'UI.FieldGroupType',
