@@ -16,4 +16,5 @@ service SapcefarerService @(path: '/galactic/sapcefarer', requires: 'authenticat
         *,
         createdBy @readonly,
     }
+    entity Spacefarers @(requires: 'admin') as projection on db.SAPcefarers;
 }

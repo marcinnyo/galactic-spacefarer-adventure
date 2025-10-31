@@ -31,6 +31,14 @@
             "attr": {
               "originPlanet": "Mars"
             }
+          },
+          "luc": {
+            "roles": [
+              "admin"
+            ],
+            "attr": {
+              "originPlanet": "Earth"
+            }
           }
         }
       }
