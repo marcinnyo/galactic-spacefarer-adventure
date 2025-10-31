@@ -4,7 +4,8 @@
   "description": "A simple CAP project.",
   "dependencies": {
     "@sap/cds": "^9",
-    "express": "^4"
+    "express": "^4",
+    "sib-api-v3-sdk": "^8.5.0"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2.0.4",
