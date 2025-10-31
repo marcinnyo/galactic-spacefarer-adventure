@@ -1,4 +1,4 @@
-using SapcefarerService as service from '../../srv/spacefarer-service';
+using SapcefarerService as service from '../../srv/sapcefarer-service';
 annotate service.SAPcefarers with @odata.draft.enabled;
 annotate service.SAPcefarers with @(
     UI.FieldGroup #GeneratedGroup : {
@@ -34,6 +34,11 @@ annotate service.SAPcefarers with @(
                 Label : 'spacesuitColor',
                 Value : spacesuitColor,
             },
+            {
+                $Type : 'UI.DataField',
+                Label : 'createdBy',
+                Value : createdBy,
+            }, 
         ],
     },
     UI.Facets : [
@@ -69,6 +74,11 @@ annotate service.SAPcefarers with @(
             $Type : 'UI.DataField',
             Label : 'originPlanet',
             Value : originPlanet,
+        },
+        {
+            $Type : 'UI.DataField',
+            Label : 'createdBy',
+            Value : createdBy,
         },
     ],
 );

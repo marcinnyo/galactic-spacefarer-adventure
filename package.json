@@ -8,7 +8,9 @@
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2.0.4",
-    "cds-plugin-ui5": "^0.13.0"
+    "@sap/eslint-plugin-cds": "^4.1.0",
+    "cds-plugin-ui5": "^0.13.0",
+    "eslint": "^9"
   },
   "scripts": {
     "start": "cds-serve",
@@ -17,7 +19,20 @@
   "private": true,
   "cds": {
     "requires": {
-      "auth": "mocked"
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "marc": {
+            "password": "my",
+            "roles": [
+              "authenticated-user"
+            ],
+            "attr": {
+              "originPlanet": "Mars"
+            }
+          }
+        }
+      }
     }
   },
   "workspaces": [
