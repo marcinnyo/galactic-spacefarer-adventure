@@ -21,7 +21,7 @@ class SpacefarerService extends cds.ApplicationService {
     });
 
     this.before('CREATE', Spacefarers, async (req) => {
-      const { stardustCollection, wormholeNavigationSkill, email } = req.data;
+      const { stardustCollection, email } = req.data;
 
       const existing = await SELECT.one.from(SAPcefarers).where({ email });
       if (existing)
@@ -32,26 +32,6 @@ class SpacefarerService extends cds.ApplicationService {
           400,
           'Stardust collection must be a non-negative cosmic amount. Use stardust, not anti-matter!'
         );
-      }
-
-      if (
-        wormholeNavigationSkill !== undefined &&
-        (wormholeNavigationSkill < 1 || wormholeNavigationSkill > 10)
-      ) {
-        return req.error(
-          400,
-          `Wormhole Navigation Skill must be between 1 and 10. Received: ${wormholeNavigationSkill}`
-        );
-      }
-
-      if (
-        wormholeNavigationSkill === undefined ||
-        wormholeNavigationSkill < 3
-      ) {
-        console.log(
-          `[BEFORE] Skill too low. Setting skill to 3 for mandatory simulator training.`
-        );
-        req.data.wormholeNavigationSkill = 3;
       }
 
       console.log(
