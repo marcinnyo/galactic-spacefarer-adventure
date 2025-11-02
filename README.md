@@ -1,13 +1,17 @@
 # Getting Started
 
-run:
+before running:
+make your own .env file with the following environment variables after you set up your own Brevo account
+BREVO_API_KEY
+EMAIL
 
+then run:
 npm install
 then
 cds serve
 
 for testing:
-cds test --unmute
+npm run test
 
 API endpoints
 
